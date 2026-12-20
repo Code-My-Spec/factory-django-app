@@ -1,0 +1,10 @@
+<!doctype html>
+<title>Notes</title>
+<h1>Notes</h1>
+<form method="post">{% csrf_token %}
+  <input name="text" placeholder="Write a note" required>
+  <button>Add</button>
+</form>
+<ul>
+  {% for note in notes %}<li>{{ note.text }}</li>{% empty %}<li>No notes yet.</li>{% endfor %}
+</ul>
