@@ -8,3 +8,7 @@ uv run python manage.py migrate
 uv run python manage.py runserver
 uv run pytest -q
 ```
+
+## License
+
+This is a sample. Copy it and do what you like with it: [0BSD](LICENSE), no conditions, no credit needed.
