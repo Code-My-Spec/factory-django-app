@@ -6,5 +6,7 @@
   <button>Add</button>
 </form>
 <ul>
-  {% for note in notes %}<li>{{ note.text }}</li>{% empty %}<li>No notes yet.</li>{% endfor %}
+  {% for note in notes %}<li>{{ note.text }}
+    <form method="post" action="{% url 'delete' note.pk %}" style="display:inline">{% csrf_token %}<button>Delete</button></form>
+  </li>{% empty %}<li>No notes yet.</li>{% endfor %}
 </ul>
