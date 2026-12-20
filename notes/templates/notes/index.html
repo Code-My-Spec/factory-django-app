@@ -5,6 +5,7 @@
   <input name="text" placeholder="Write a note" required>
   <button>Add</button>
 </form>
+{% if notes %}<p>{{ notes|length }} note{{ notes|length|pluralize }}</p>{% endif %}
 <ul>
   {% for note in notes %}<li>{{ note.text }}
     <a href="{% url 'edit' note.pk %}">Edit</a>
