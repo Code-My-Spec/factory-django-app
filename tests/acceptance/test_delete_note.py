@@ -19,6 +19,7 @@ class ListPage(HTMLParser):
         self.items = []
         self._item = None
         self._in_button = False
+        self._in_link = False
         self._in_ul = False
         self.feed(html)
 
@@ -35,6 +36,8 @@ class ListPage(HTMLParser):
                 self._item["form"]["fields"][attrs["name"]] = attrs.get("value", "")
         elif tag == "button" and self._item is not None:
             self._in_button = True
+        elif tag == "a" and self._item is not None:
+            self._in_link = True  # links such as Edit are not part of the note text
 
     def handle_endtag(self, tag):
         if tag == "ul":
@@ -45,12 +48,16 @@ class ListPage(HTMLParser):
             self._item = None
         elif tag == "button":
             self._in_button = False
+        elif tag == "a":
+            self._in_link = False
 
     def handle_data(self, data):
         if self._item is None:
             return
         if self._in_button:
             self._item["button"] += data
+        elif self._in_link:
+            pass
         else:
             self._item["text"] += data
 
