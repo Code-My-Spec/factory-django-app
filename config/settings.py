@@ -131,3 +131,7 @@ MAILERS = {
 }
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Behind a proxy that ends TLS: trust its word on https, and accept forms posted from our own names.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+CSRF_TRUSTED_ORIGINS = [f'https://{host}' for host in ALLOWED_HOSTS if '.' in host and not host[0].isdigit()]

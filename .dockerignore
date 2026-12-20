@@ -1,0 +1,9 @@
+.venv
+.git
+.beads
+__pycache__
+db.sqlite3
+staticfiles
+specs
+.specify
+.claude

@@ -1,0 +1,23 @@
+# Deploys to a box that other apps share. Use `kamal deploy`, never `kamal setup`: setup boots the proxy again.
+service: notes-demo
+image: notes-demo
+servers:
+  web:
+    - <%= ENV.fetch("DEPLOY_IP") %>
+proxy:
+  ssl: true
+  host: notes.uat.codemyspec.com
+  app_port: 8000
+  healthcheck:
+    path: /up
+registry:
+  server: localhost:5555
+builder:
+  arch: amd64
+env:
+  clear:
+    ALLOWED_HOSTS: notes.uat.codemyspec.com
+  secret:
+    - SECRET_KEY
+volumes:
+  - notes-demo-data:/data
